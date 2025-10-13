@@ -1,0 +1,98 @@
+const List<Map<String, dynamic>> dummyGuestsMap = [
+  {
+    'id': 1,
+    'name': 'Alice Johnson',
+    'email': 'alice@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=1',
+  },
+  {
+    'id': 2,
+    'name': 'Bob Smith',
+    'email': 'bob@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=2',
+  },
+  {
+    'id': 3,
+    'name': 'Charlie Brown',
+    'email': 'charlie@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=3',
+  },
+  {
+    'id': 4,
+    'name': 'David Wilson',
+    'email': 'david@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=4',
+  },
+  {
+    'id': 5,
+    'name': 'Eva Green',
+    'email': 'eva@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=5',
+  },
+  {
+    'id': 6,
+    'name': 'Frank Miller',
+    'email': 'frank@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=6',
+  },
+  {
+    'id': 7,
+    'name': 'Grace Lee',
+    'email': 'grace@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=7',
+  },
+  {
+    'id': 8,
+    'name': 'Hannah Davis',
+    'email': 'hannah@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=8',
+  },
+  {
+    'id': 9,
+    'name': 'Ian Clark',
+    'email': 'ian@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=9',
+  },
+  {
+    'id': 10,
+    'name': 'Jane Foster',
+    'email': 'jane@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=10',
+  },
+  {
+    'id': 11,
+    'name': 'Kevin Turner',
+    'email': 'kevin@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=11',
+  },
+  {
+    'id': 12,
+    'name': 'Laura Scott',
+    'email': 'laura@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=12',
+  },
+  {
+    'id': 13,
+    'name': 'Mike Adams',
+    'email': 'mike@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=13',
+  },
+  {
+    'id': 14,
+    'name': 'Nina Baker',
+    'email': 'nina@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=14',
+  },
+  {
+    'id': 15,
+    'name': 'Oscar Perez',
+    'email': 'oscar@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=15',
+  },
+  {
+    'id': 16,
+    'name': 'Paula Reed',
+    'email': 'paula@example.com',
+    'profilePictureUrl': 'https://i.pravatar.cc/300?img=16',
+  },
+];
