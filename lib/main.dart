@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Form;
+import 'package:task_9_meetup_ui/form/view/form_screen.dart';
+import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,13 +11,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: StringResources.appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: Scaffold(
-        appBar: AppBar(title: Text('Flutter Demo Home Page')),
-        body: Center(child: Text('Hello, World!')),
-      ),
+      home: FormScreen(),
     );
   }
 }
