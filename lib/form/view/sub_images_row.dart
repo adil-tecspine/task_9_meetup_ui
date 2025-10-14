@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
+import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 
 class SubImagesRow extends StatelessWidget {
@@ -28,7 +29,7 @@ class SubImagesRow extends StatelessWidget {
                       margin: EdgeInsets.all(Dimens.s8),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: BorderRadius.circular(Dimens.s8),
+                        borderRadius: DesignTokens.borderRadius,
                         image: controller.selectedSubImages.isNotEmpty
                             ? DecorationImage(
                                 image: FileImage(
@@ -83,7 +84,7 @@ class SubImagesRow extends StatelessWidget {
                       margin: EdgeInsets.all(Dimens.s8),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: BorderRadius.circular(Dimens.s8),
+                        borderRadius: DesignTokens.borderRadius,
                         image: controller.selectedSubImages.length >= 2
                             ? DecorationImage(
                                 image: FileImage(
@@ -138,7 +139,7 @@ class SubImagesRow extends StatelessWidget {
                       margin: EdgeInsets.all(Dimens.s8),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: BorderRadius.circular(Dimens.s8),
+                        borderRadius: DesignTokens.borderRadius,
                         image: controller.selectedSubImages.length == 3
                             ? DecorationImage(
                                 image: FileImage(

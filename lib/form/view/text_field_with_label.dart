@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:task_9_meetup_ui/utils/dimens.dart';
+import 'package:task_9_meetup_ui/form/view/widget_with_label.dart';
+import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 
 class TextFieldWithLabel extends StatelessWidget {
   const TextFieldWithLabel({
@@ -21,25 +22,20 @@ class TextFieldWithLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label),
-        TextFormField(
-          controller: controller,
-          maxLines: maxLines,
-          decoration: InputDecoration(
-            hintText: hint,
-            prefixIcon: prefixIcon,
-            floatingLabelBehavior: FloatingLabelBehavior.auto,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimens.s8),
-            ),
-          ),
-          validator: validator,
+    return WidgetWithLabel(
+      label,
+      TextFormField(
+        controller: controller,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: DesignTokens.hintTextStyle,
+          prefixIcon: prefixIcon,
+          floatingLabelBehavior: FloatingLabelBehavior.auto,
+          border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
         ),
-      ],
+        validator: validator,
+      ),
     );
   }
 }

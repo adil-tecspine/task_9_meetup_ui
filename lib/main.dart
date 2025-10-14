@@ -14,9 +14,15 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: StringResources.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(primarySwatch: Colors.blue),
       initialRoute: AppRouter.initialRoute,
       getPages: AppRouter.routes,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromRGBO(11, 115, 202, 1),
+          primary: const Color.fromRGBO(11, 115, 202, 1),
+        ),
+        useMaterial3: true,
+      ),
     );
   }
 }

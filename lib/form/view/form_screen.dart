@@ -37,82 +37,86 @@ class _FormScreenState extends State<FormScreen> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              Form(
-                key: controller.formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Plan Name
-                    TextFieldWithLabel(
-                      label: StringResources.planNameLabel,
-                      hint: StringResources.planNameHint,
-                      controller: controller.planNameController,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return StringResources.planNameError;
-                        }
-                        return null;
-                      },
-                    ),
+              Padding(
+                padding: const EdgeInsets.all(Dimens.s16),
+                child: Form(
+                  key: controller.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: Dimens.s12,
+                    children: [
+                      // Plan Name
+                      TextFieldWithLabel(
+                        label: StringResources.planNameLabel,
+                        hint: StringResources.planNameHint,
+                        controller: controller.planNameController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return StringResources.planNameError;
+                          }
+                          return null;
+                        },
+                      ),
 
-                    // Plan Type Dropdown
-                    PlanTypeDropdown(),
+                      // Plan Type Dropdown
+                      PlanTypeDropdown(),
 
-                    // Date And Time Pickers
-                    Row(children: [DatePicker(), TimePicker()]),
+                      // Date And Time Pickers
+                      Row(spacing: 20, children: [DatePicker(), TimePicker()]),
 
-                    // Location Text Field
-                    TextFieldWithLabel(
-                      label: StringResources.locationLabel,
-                      hint: StringResources.locationHint,
-                      controller: controller.locationController,
-                      prefixIcon: Icon(Icons.location_on),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return StringResources.locationError;
-                        }
-                        return null;
-                      },
-                    ),
+                      // Location Text Field
+                      TextFieldWithLabel(
+                        label: StringResources.locationLabel,
+                        hint: StringResources.locationHint,
+                        controller: controller.locationController,
+                        prefixIcon: Icon(Icons.location_on_outlined),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return StringResources.locationError;
+                          }
+                          return null;
+                        },
+                      ),
 
-                    // Visibility Selection using Segmented Button
-                    VisibiltySelector(),
+                      // Visibility Selection using Segmented Button
+                      VisibiltySelector(),
 
-                    // Description Text Field
-                    TextFieldWithLabel(
-                      label: StringResources.descriptionLabel,
-                      hint: StringResources.descriptionHint,
-                      controller: controller.descriptionController,
-                      maxLines: 5,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return StringResources.descriptionError;
-                        }
-                        return null;
-                      },
-                    ),
+                      // Description Text Field
+                      TextFieldWithLabel(
+                        label: StringResources.descriptionLabel,
+                        hint: StringResources.descriptionHint,
+                        controller: controller.descriptionController,
+                        maxLines: 5,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return StringResources.descriptionError;
+                          }
+                          return null;
+                        },
+                      ),
 
-                    // Desired Company FilterChips
-                    DesiredCompanyFilterChips(),
+                      // Desired Company FilterChips
+                      DesiredCompanyFilterChips(),
 
-                    // Invite Guests Text Field
-                    InviteGuestsField(),
+                      // Invite Guests Text Field
+                      InviteGuestsField(),
 
-                    Obx(
-                      () => controller.selectedGuests.isNotEmpty
-                          ? SizedBox(
-                              height: Dimens.s72,
-                              child: InvitedGuestImages(),
-                            )
-                          : SizedBox.shrink(),
-                    ),
+                      Obx(
+                        () => controller.selectedGuests.isNotEmpty
+                            ? SizedBox(
+                                height: Dimens.s72,
+                                child: InvitedGuestImages(),
+                              )
+                            : SizedBox.shrink(),
+                      ),
 
-                    Text(StringResources.addImageLabel),
-                    MainImagePicker(controller: controller),
+                      // Main Image Picker
+                      MainImagePicker(),
 
-                    // Sub Images Picker
-                    SubImagesRow(),
-                  ],
+                      // Sub Images Picker
+                      SubImagesRow(),
+                    ],
+                  ),
                 ),
               ),
             ],

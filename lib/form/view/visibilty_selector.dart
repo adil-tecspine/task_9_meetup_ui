@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart' hide Visibility;
-import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/instance_manager.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
+import 'package:task_9_meetup_ui/form/view/widget_with_label.dart';
+import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
+import 'package:task_9_meetup_ui/utils/formatter.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
 class VisibiltySelector extends StatelessWidget {
@@ -11,32 +15,35 @@ class VisibiltySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<FormScreenController>();
-    return Column(
-      children: [
-        Text(StringResources.visibilityLabel),
-        SizedBox(
-          width: double.infinity,
-          child: Obx(
-            () => SegmentedButton<Visibility>(
-              segments: Visibility.values.map((visibility) {
-                return ButtonSegment<Visibility>(
-                  value: visibility,
-                  label: Text(visibility.name),
-                );
-              }).toList(),
-              selected: <Visibility>{controller.selectedVisibility.value},
-              onSelectionChanged: (Set<Visibility> newSelection) =>
-                  controller.selectedVisibility.value = newSelection.first,
-              showSelectedIcon: false,
-              style: SegmentedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Dimens.s8),
-                ),
+    return WidgetWithLabel(
+      StringResources.visibilityLabel,
+      SizedBox(
+        width: double.infinity,
+        child: Obx(
+          () => SegmentedButton<Visibility>(
+            segments: Visibility.values.map((visibility) {
+              return ButtonSegment<Visibility>(
+                value: visibility,
+                label: Text(visibility.name.capitalize()),
+              );
+            }).toList(),
+            selected: <Visibility>{controller.selectedVisibility.value},
+            onSelectionChanged: (Set<Visibility> newSelection) =>
+                controller.selectedVisibility.value = newSelection.first,
+            showSelectedIcon: false,
+            style: SegmentedButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: Dimens.s16),
+              shape: RoundedRectangleBorder(
+                borderRadius: DesignTokens.borderRadius,
               ),
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
+              selectedBackgroundColor: Theme.of(context).primaryColor,
+              selectedForegroundColor: Colors.white,
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
