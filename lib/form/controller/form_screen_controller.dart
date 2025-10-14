@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart' hide Visibility;
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/data/dummy_guests.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/guest.dart';
@@ -43,5 +44,22 @@ class FormScreenController extends GetxController {
     planNameController = TextEditingController();
     locationController = TextEditingController();
     descriptionController = TextEditingController();
+  }
+
+  Future<void> pickImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+
+    if (pickedFile != null) {
+      heroImage.value = File(pickedFile.path);
+    }
+  }
+
+  void toggleInviteGuest(Guest guest) {
+    if (selectedGuests.contains(guest)) {
+      selectedGuests.remove(guest);
+    } else {
+      selectedGuests.add(guest);
+    }
   }
 }

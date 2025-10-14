@@ -9,8 +9,10 @@ class StringResources {
   static const String planTypeLabel = 'Plan Type';
   static const String planTypeHint = 'Select';
   static const String planTypeError = 'Please select a plan type';
+  static const String planDateLabel = 'Date';
   static const String planDateHint = 'Select Date';
   static const String planDateError = 'Please select a date';
+  static const String planTimeLabel = 'Time';
   static const String planTimeHint = 'Select Time';
   static const String planTimeError = 'Please select a time';
   static const String locationLabel = 'Location';
