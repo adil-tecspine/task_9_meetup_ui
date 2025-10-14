@@ -64,7 +64,10 @@ class MainImagePicker extends StatelessWidget {
                   )
                 : Align(
                     alignment: Alignment.topRight,
-                    child: const WhiteCloseIconButton(),
+                    child: GestureDetector(
+                      onTap: () => controller.heroImage.value = null,
+                      child: const WhiteCloseIconButton(),
+                    ),
                   ),
           ),
         ),

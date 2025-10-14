@@ -14,97 +14,103 @@ class InviteGuestListBottomSheet extends StatelessWidget {
 
     return DraggableScrollableSheet(
       expand: false,
+      initialChildSize: 0.7, // Start at 70% height
+      minChildSize: 0.3,
+      maxChildSize: 1.0,
       builder: (BuildContext context, ScrollController scrollController) {
-        return Column(
-          children: [
-            Container(
-              width: Dimens.s40,
-              height: Dimens.s4,
-              margin: EdgeInsets.symmetric(vertical: Dimens.s8),
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: DesignTokens.borderRadius,
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
-              child: Text(
-                StringResources.guestListLabel,
-                style: TextStyle(
-                  fontSize: Dimens.s20,
-                  fontWeight: FontWeight.bold,
+        return Obx(
+          () => Column(
+            children: [
+              Container(
+                width: Dimens.s40,
+                height: Dimens.s4,
+                margin: EdgeInsets.symmetric(vertical: Dimens.s8),
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: DesignTokens.borderRadius,
                 ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: StringResources.guestListSearchHint,
-                  prefixIcon: Icon(Icons.search),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(Dimens.s8),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
+                child: Text(
+                  StringResources.guestListLabel,
+                  style: TextStyle(
+                    fontSize: Dimens.s20,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                onChanged: (value) {
-                  // Implement search functionality
-                },
               ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  top: Dimens.s8,
-                  left: Dimens.s12,
-                  right: Dimens.s16,
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: StringResources.guestListSearchHint,
+                    prefixIcon: Icon(Icons.search),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(Dimens.s8),
+                    ),
+                  ),
+                  onChanged: (value) {
+                    controller.filterGuests(value);
+                  },
                 ),
-                child: Scrollbar(
-                  thumbVisibility: true,
-                  trackVisibility: true,
-                  child: ListView.builder(
+              ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: Dimens.s8,
+                    left: Dimens.s12,
+                    right: Dimens.s16,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                  ),
+                  child: Scrollbar(
+                    thumbVisibility: true,
+                    trackVisibility: true,
                     controller: scrollController,
-                    itemCount: controller.dummyGuests.length,
-                    itemBuilder: (context, index) {
-                      final guest = controller.dummyGuests[index];
-                      return Obx(
-                        () => ListTile(
-                          leading: CircleAvatar(
-                            backgroundImage: NetworkImage(
-                              guest.profilePictureUrl,
+                    child: ListView.builder(
+                      controller: scrollController,
+                      itemCount: controller.filteredGuests.length,
+                      itemBuilder: (context, index) {
+                        final guest = controller.filteredGuests[index];
+                        return Obx(
+                          () => ListTile(
+                            leading: CircleAvatar(
+                              backgroundImage: NetworkImage(
+                                guest.profilePictureUrl,
+                              ),
                             ),
-                          ),
-                          title: Text(guest.name),
-                          subtitle: FittedBox(child: Text(guest.email)),
-                          trailing: ElevatedButton(
-                            onPressed: () =>
-                                controller.toggleInviteGuest(guest),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor:
+                            title: Text(guest.name),
+                            subtitle: FittedBox(child: Text(guest.email)),
+                            trailing: ElevatedButton(
+                              onPressed: () =>
+                                  controller.toggleInviteGuest(guest),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor:
+                                    controller.selectedGuests.contains(guest)
+                                    ? Colors.grey
+                                    : Color.fromRGBO(11, 115, 202, 1),
+                                foregroundColor: Colors.white,
+                              ),
+                              child: SizedBox(
+                                width: Dimens.s60,
+                                child: Text(
                                   controller.selectedGuests.contains(guest)
-                                  ? Colors.grey
-                                  : Color.fromRGBO(11, 115, 202, 1),
-                              foregroundColor: Colors.white,
-                            ),
-                            child: SizedBox(
-                              width: Dimens.s60,
-                              child: Text(
-                                controller.selectedGuests.contains(guest)
-                                    ? 'Cancel'
-                                    : 'Invite',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: Dimens.s12),
+                                      ? 'Cancel'
+                                      : 'Invite',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontSize: Dimens.s12),
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

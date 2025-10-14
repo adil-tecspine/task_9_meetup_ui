@@ -32,19 +32,21 @@ class FormScreenController extends GetxController {
   final Rx<Visibility> selectedVisibility = Visibility.public.obs;
   final RxList<CompanyChoice> selectedCompanies = <CompanyChoice>[].obs;
   final RxList<Guest> selectedGuests = <Guest>[].obs;
+  final RxList<Guest> filteredGuests = <Guest>[].obs;
   final Rxn<File> heroImage = Rxn<File>();
   final RxList<File> selectedSubImages = <File>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    initializeControllers();
+    initialize();
   }
 
-  void initializeControllers() {
+  void initialize() {
     planNameController = TextEditingController();
     locationController = TextEditingController();
     descriptionController = TextEditingController();
+    filteredGuests.value = List<Guest>.from(dummyGuests);
   }
 
   Future<void> pickImage(ImageSource source) async {
@@ -94,6 +96,18 @@ class FormScreenController extends GetxController {
           _addImage(File(image.path));
         }
       }
+    }
+  }
+
+  void filterGuests(String query) {
+    if (query.isEmpty) {
+      filteredGuests.value = List<Guest>.from(dummyGuests);
+    } else {
+      filteredGuests.value = dummyGuests
+          .where(
+            (guest) => guest.name.toLowerCase().contains(query.toLowerCase()),
+          )
+          .toList();
     }
   }
 }
