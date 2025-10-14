@@ -33,6 +33,7 @@ class FormScreenController extends GetxController {
   final RxList<CompanyChoice> selectedCompanies = <CompanyChoice>[].obs;
   final RxList<Guest> selectedGuests = <Guest>[].obs;
   final Rxn<File> heroImage = Rxn<File>();
+  final RxList<File> selectedSubImages = <File>[].obs;
 
   @override
   void onInit() {
@@ -60,6 +61,39 @@ class FormScreenController extends GetxController {
       selectedGuests.remove(guest);
     } else {
       selectedGuests.add(guest);
+    }
+  }
+
+  void _addImage(File image) {
+    selectedSubImages.add(image);
+  }
+
+  void removeImage(File image) {
+    selectedSubImages.remove(image);
+  }
+
+  Future<void> pickImages(ImageSource source) async {
+    final picker = ImagePicker();
+    const maxImages = 3;
+
+    if (maxImages - selectedSubImages.length == 1) {
+      final pickedImage = await picker.pickImage(source: source);
+      if (pickedImage != null) {
+        _addImage(File(pickedImage.path));
+      }
+      return;
+    }
+
+    if (selectedSubImages.length < maxImages) {
+      final pickedImages = await picker.pickMultiImage(
+        limit: maxImages - selectedSubImages.length,
+      );
+
+      if (pickedImages.isNotEmpty) {
+        for (var image in pickedImages) {
+          _addImage(File(image.path));
+        }
+      }
     }
   }
 }
