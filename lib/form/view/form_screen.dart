@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart' hide Visibility;
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
@@ -9,8 +12,52 @@ import 'package:task_9_meetup_ui/form/view/invited_guest_images.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
-class FormScreen extends StatelessWidget {
+class FormScreen extends StatefulWidget {
   const FormScreen({super.key});
+
+  @override
+  State<FormScreen> createState() => _FormScreenState();
+}
+
+class _FormScreenState extends State<FormScreen> {
+  final List<File> _selectedImages = [];
+
+  void _addImage(File image) {
+    setState(() {
+      _selectedImages.add(image);
+    });
+  }
+
+  void removeImage(File image) {
+    setState(() {
+      _selectedImages.remove(image);
+    });
+  }
+
+  Future<void> pickImages(ImageSource source) async {
+    final picker = ImagePicker();
+    const maxImages = 3;
+
+    if (maxImages - _selectedImages.length == 1) {
+      final pickedImage = await picker.pickImage(source: source);
+      if (pickedImage != null) {
+        _addImage(File(pickedImage.path));
+      }
+      return;
+    }
+
+    if (_selectedImages.length < maxImages) {
+      final pickedImages = await picker.pickMultiImage(
+        limit: maxImages - _selectedImages.length,
+      );
+
+      if (pickedImages.isNotEmpty) {
+        for (var image in pickedImages) {
+          _addImage(File(image.path));
+        }
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -366,6 +413,192 @@ class FormScreen extends StatelessWidget {
                                 ),
                         ),
                       ),
+                    ),
+
+                    // Sub Images Picker
+                    Row(
+                      spacing: Dimens.s8,
+                      children: [
+                        // First Container
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: _selectedImages.isEmpty
+                                ? () => pickImages(ImageSource.gallery)
+                                : null,
+                            child: Stack(
+                              children: [
+                                AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Container(
+                                    margin: EdgeInsets.all(Dimens.s8),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: Colors.grey,
+                                        width: 1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.s8,
+                                      ),
+                                      image: _selectedImages.isNotEmpty
+                                          ? DecorationImage(
+                                              image: FileImage(
+                                                _selectedImages[0],
+                                              ),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : null,
+                                    ),
+                                    child: _selectedImages.isEmpty
+                                        ? Icon(Icons.add, size: Dimens.s40)
+                                        : null,
+                                  ),
+                                ),
+                                _selectedImages.isNotEmpty
+                                    ? Positioned(
+                                        bottom: Dimens.s4,
+                                        right: Dimens.s4,
+                                        child: GestureDetector(
+                                          onTap: () =>
+                                              removeImage(_selectedImages[0]),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(
+                                              Icons.close,
+                                              color: Colors.white,
+                                              size: 20,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox.shrink(),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // Second Container
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: _selectedImages.length == 1
+                                ? () => pickImages(ImageSource.gallery)
+                                : null,
+                            child: Stack(
+                              children: [
+                                AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Container(
+                                    margin: EdgeInsets.all(Dimens.s8),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: Colors.grey,
+                                        width: 1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.s8,
+                                      ),
+                                      image: _selectedImages.length >= 2
+                                          ? DecorationImage(
+                                              image: FileImage(
+                                                _selectedImages[1],
+                                              ),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : null,
+                                    ),
+                                    child: _selectedImages.length == 1
+                                        ? Icon(Icons.add, size: Dimens.s40)
+                                        : null,
+                                  ),
+                                ),
+                                _selectedImages.length >= 2
+                                    ? Positioned(
+                                        bottom: Dimens.s4,
+                                        right: Dimens.s4,
+                                        child: GestureDetector(
+                                          onTap: () =>
+                                              removeImage(_selectedImages[1]),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(
+                                              Icons.close,
+                                              color: Colors.white,
+                                              size: 20,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox.shrink(),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // Third Container
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: _selectedImages.length == 2
+                                ? () => pickImages(ImageSource.gallery)
+                                : null,
+                            child: Stack(
+                              children: [
+                                AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Container(
+                                    margin: EdgeInsets.all(Dimens.s8),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: Colors.grey,
+                                        width: 1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.s8,
+                                      ),
+                                      image: _selectedImages.length == 3
+                                          ? DecorationImage(
+                                              image: FileImage(
+                                                _selectedImages[2],
+                                              ),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : null,
+                                    ),
+                                    child: _selectedImages.length == 2
+                                        ? Icon(Icons.add, size: Dimens.s40)
+                                        : null,
+                                  ),
+                                ),
+                                _selectedImages.length == 3
+                                    ? Positioned(
+                                        bottom: Dimens.s4,
+                                        right: Dimens.s4,
+                                        child: GestureDetector(
+                                          onTap: () =>
+                                              removeImage(_selectedImages[2]),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(
+                                              Icons.close,
+                                              color: Colors.white,
+                                              size: 20,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox.shrink(),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
