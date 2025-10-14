@@ -1,6 +1,7 @@
-import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/data/dummy_guests.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/guest.dart';
@@ -44,6 +45,7 @@ class _FormScreenState extends State<FormScreen> {
   Visibility _selectedVisibility = Visibility.public;
   final List<CompanyChoice> _selectedCompanies = [];
   final List<Guest> _selectedGuests = [];
+  File? _heroImage;
 
   @override
   void initState() {
@@ -79,9 +81,19 @@ class _FormScreenState extends State<FormScreen> {
     );
   }
 
+  Future<void> _pickImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+
+    if (pickedFile != null) {
+      setState(() {
+        _heroImage = File(pickedFile.path);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    log(_selectedGuests.length.toString());
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -392,6 +404,80 @@ class _FormScreenState extends State<FormScreen> {
                           ),
                         ),
                       ),
+
+                    Text(StringResources.addImageLabel),
+                    GestureDetector(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SafeArea(
+                              child: Wrap(
+                                children: <Widget>[
+                                  ListTile(
+                                    leading: Icon(Icons.camera_alt),
+                                    title: Text(StringResources.cameraLabel),
+                                    onTap: () {
+                                      Navigator.of(context).pop();
+                                      _pickImage(ImageSource.camera);
+                                    },
+                                  ),
+                                  ListTile(
+                                    leading: Icon(Icons.photo_library),
+                                    title: Text(StringResources.galleryLabel),
+                                    onTap: () {
+                                      Navigator.of(context).pop();
+                                      _pickImage(ImageSource.gallery);
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 200,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey, width: 1),
+                          borderRadius: BorderRadius.circular(Dimens.s8),
+                          image: _heroImage != null
+                              ? DecorationImage(
+                                  image: FileImage(_heroImage!),
+                                  fit: BoxFit.cover,
+                                )
+                              : null,
+                        ),
+                        child: _heroImage == null
+                            ? Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.add_a_photo, size: 40),
+                                  SizedBox(height: Dimens.s8),
+                                  Text(StringResources.addImageHint),
+                                  SizedBox(height: Dimens.s4),
+                                  Text(
+                                    StringResources.addImageSize,
+                                    style: TextStyle(
+                                      color: Colors.grey.shade600,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Align(
+                                alignment: Alignment.topRight,
+                                child: IconButton(
+                                  icon: Icon(Icons.close, color: Colors.red),
+                                  onPressed: () {
+                                    setState(() {
+                                      _heroImage = null;
+                                    });
+                                  },
+                                ),
+                              ),
+                      ),
+                    ),
                   ],
                 ),
               ),
