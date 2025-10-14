@@ -49,28 +49,30 @@ class FormScreen extends StatelessWidget {
 
                     // Plan Type Dropdown
                     Text(StringResources.planTypeLabel),
-                    DropdownButtonFormField<String>(
-                      initialValue: controller.selectedPlan.value,
-                      hint: Text(StringResources.planTypeHint),
-                      items: controller.plans.map((plan) {
-                        return DropdownMenuItem<String>(
-                          value: plan,
-                          child: Text(plan),
-                        );
-                      }).toList(),
-                      onChanged: (newValue) =>
-                          controller.selectedPlan.value = newValue,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(Dimens.s8),
+                    Obx(
+                      () => DropdownButtonFormField<String>(
+                        initialValue: controller.selectedPlan.value,
+                        hint: Text(StringResources.planTypeHint),
+                        items: controller.plans.map((plan) {
+                          return DropdownMenuItem<String>(
+                            value: plan,
+                            child: Text(plan),
+                          );
+                        }).toList(),
+                        onChanged: (newValue) =>
+                            controller.selectedPlan.value = newValue,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(Dimens.s8),
+                          ),
                         ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return StringResources.planTypeError;
+                          }
+                          return null;
+                        },
                       ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return StringResources.planTypeError;
-                        }
-                        return null;
-                      },
                     ),
 
                     // Date And Time Pickers
@@ -82,39 +84,42 @@ class FormScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(StringResources.planDateLabel),
-                              TextFormField(
-                                readOnly: true,
-                                decoration: InputDecoration(
-                                  hintText:
-                                      controller.selectedDate.value == null
-                                      ? StringResources.planDateHint
-                                      : '${controller.selectedDate.value!.day}/${controller.selectedDate.value!.month}/${controller.selectedDate.value!.year}',
-                                  prefixIcon: Icon(Icons.calendar_today),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      Dimens.s8,
+                              Obx(
+                                () => TextFormField(
+                                  readOnly: true,
+                                  decoration: InputDecoration(
+                                    hintText:
+                                        controller.selectedDate.value == null
+                                        ? StringResources.planDateHint
+                                        : '${controller.selectedDate.value!.day}/${controller.selectedDate.value!.month}/${controller.selectedDate.value!.year}',
+                                    prefixIcon: Icon(Icons.calendar_today),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.s8,
+                                      ),
                                     ),
                                   ),
+                                  onTap: () async {
+                                    DateTime? pickedDate = await showDatePicker(
+                                      context: context,
+                                      initialDate:
+                                          controller.selectedDate.value ??
+                                          DateTime.now(),
+                                      firstDate: DateTime(2000),
+                                      lastDate: DateTime(2101),
+                                    );
+                                    if (pickedDate != null) {
+                                      controller.selectedDate.value =
+                                          pickedDate;
+                                    }
+                                  },
+                                  validator: (value) {
+                                    if (controller.selectedDate.value == null) {
+                                      return StringResources.planDateError;
+                                    }
+                                    return null;
+                                  },
                                 ),
-                                onTap: () async {
-                                  DateTime? pickedDate = await showDatePicker(
-                                    context: context,
-                                    initialDate:
-                                        controller.selectedDate.value ??
-                                        DateTime.now(),
-                                    firstDate: DateTime(2000),
-                                    lastDate: DateTime(2101),
-                                  );
-                                  if (pickedDate != null) {
-                                    controller.selectedDate.value = pickedDate;
-                                  }
-                                },
-                                validator: (value) {
-                                  if (controller.selectedDate.value == null) {
-                                    return StringResources.planDateError;
-                                  }
-                                  return null;
-                                },
                               ),
                             ],
                           ),
@@ -127,37 +132,41 @@ class FormScreen extends StatelessWidget {
 
                             children: [
                               Text(StringResources.planTimeLabel),
-                              TextFormField(
-                                readOnly: true,
-                                decoration: InputDecoration(
-                                  hintText:
-                                      controller.selectedTime.value == null
-                                      ? StringResources.planTimeHint
-                                      : '${controller.selectedTime.value!.hour}:${controller.selectedTime.value!.minute} ${controller.selectedTime.value!.hour < 12 ? 'AM' : 'PM'}',
-                                  prefixIcon: Icon(Icons.access_time),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      Dimens.s8,
+                              Obx(
+                                () => TextFormField(
+                                  readOnly: true,
+                                  decoration: InputDecoration(
+                                    hintText:
+                                        controller.selectedTime.value == null
+                                        ? StringResources.planTimeHint
+                                        : '${controller.selectedTime.value!.hour}:${controller.selectedTime.value!.minute} ${controller.selectedTime.value!.hour < 12 ? 'AM' : 'PM'}',
+                                    prefixIcon: Icon(Icons.access_time),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.s8,
+                                      ),
                                     ),
                                   ),
+                                  onTap: () async {
+                                    TimeOfDay? pickedTime =
+                                        await showTimePicker(
+                                          context: context,
+                                          initialTime:
+                                              controller.selectedTime.value ??
+                                              TimeOfDay.now(),
+                                        );
+                                    if (pickedTime != null) {
+                                      controller.selectedTime.value =
+                                          pickedTime;
+                                    }
+                                  },
+                                  validator: (value) {
+                                    if (controller.selectedTime.value == null) {
+                                      return StringResources.planTimeError;
+                                    }
+                                    return null;
+                                  },
                                 ),
-                                onTap: () async {
-                                  TimeOfDay? pickedTime = await showTimePicker(
-                                    context: context,
-                                    initialTime:
-                                        controller.selectedTime.value ??
-                                        TimeOfDay.now(),
-                                  );
-                                  if (pickedTime != null) {
-                                    controller.selectedTime.value = pickedTime;
-                                  }
-                                },
-                                validator: (value) {
-                                  if (controller.selectedTime.value == null) {
-                                    return StringResources.planTimeError;
-                                  }
-                                  return null;
-                                },
                               ),
                             ],
                           ),
@@ -189,23 +198,25 @@ class FormScreen extends StatelessWidget {
                     Text(StringResources.visibilityLabel),
                     SizedBox(
                       width: double.infinity,
-                      child: SegmentedButton<Visibility>(
-                        segments: Visibility.values.map((visibility) {
-                          return ButtonSegment<Visibility>(
-                            value: visibility,
-                            label: Text(visibility.name),
-                          );
-                        }).toList(),
-                        selected: <Visibility>{
-                          controller.selectedVisibility.value,
-                        },
-                        onSelectionChanged: (Set<Visibility> newSelection) =>
-                            controller.selectedVisibility.value =
-                                newSelection.first,
-                        showSelectedIcon: false,
-                        style: SegmentedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(Dimens.s8),
+                      child: Obx(
+                        () => SegmentedButton<Visibility>(
+                          segments: Visibility.values.map((visibility) {
+                            return ButtonSegment<Visibility>(
+                              value: visibility,
+                              label: Text(visibility.name),
+                            );
+                          }).toList(),
+                          selected: <Visibility>{
+                            controller.selectedVisibility.value,
+                          },
+                          onSelectionChanged: (Set<Visibility> newSelection) =>
+                              controller.selectedVisibility.value =
+                                  newSelection.first,
+                          showSelectedIcon: false,
+                          style: SegmentedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(Dimens.s8),
+                            ),
                           ),
                         ),
                       ),
@@ -233,34 +244,36 @@ class FormScreen extends StatelessWidget {
 
                     // Desired Company FilterChips
                     Text(StringResources.companyLabel),
-                    Wrap(
-                      spacing: Dimens.s8,
-                      children: controller.companyChoices.map((choice) {
-                        final isSelected = controller.selectedCompanies
-                            .contains(choice);
-                        return FilterChip(
-                          label: Text(choice.name),
-                          showCheckmark: false,
-                          selected: isSelected,
-                          shape: const StadiumBorder(),
-                          onSelected: (bool selected) {
-                            if (selected) {
-                              controller.selectedCompanies.add(choice);
-                            } else {
-                              controller.selectedCompanies.removeWhere(
-                                (CompanyChoice selectedChoice) =>
-                                    selectedChoice == choice,
-                              );
-                            }
-                          },
-                          selectedColor: Colors.blue,
-                          checkmarkColor: Colors.white,
-                          labelStyle: TextStyle(
-                            color: isSelected ? Colors.white : Colors.black,
-                          ),
-                          avatar: Icon(choice.icon),
-                        );
-                      }).toList(),
+                    Obx(
+                      () => Wrap(
+                        spacing: Dimens.s8,
+                        children: controller.companyChoices.map((choice) {
+                          final isSelected = controller.selectedCompanies
+                              .contains(choice);
+                          return FilterChip(
+                            label: Text(choice.name),
+                            showCheckmark: false,
+                            selected: isSelected,
+                            shape: const StadiumBorder(),
+                            onSelected: (bool selected) {
+                              if (selected) {
+                                controller.selectedCompanies.add(choice);
+                              } else {
+                                controller.selectedCompanies.removeWhere(
+                                  (CompanyChoice selectedChoice) =>
+                                      selectedChoice == choice,
+                                );
+                              }
+                            },
+                            selectedColor: Colors.blue,
+                            checkmarkColor: Colors.white,
+                            labelStyle: TextStyle(
+                              color: isSelected ? Colors.white : Colors.black,
+                            ),
+                            avatar: Icon(choice.icon),
+                          );
+                        }).toList(),
+                      ),
                     ),
 
                     // Invite Guests Text Field
@@ -290,8 +303,15 @@ class FormScreen extends StatelessWidget {
                         );
                       },
                     ),
-                    if (controller.selectedGuests.isNotEmpty)
-                      SizedBox(height: Dimens.s72, child: InvitedGuestImages()),
+
+                    Obx(
+                      () => controller.selectedGuests.isNotEmpty
+                          ? SizedBox(
+                              height: Dimens.s72,
+                              child: InvitedGuestImages(),
+                            )
+                          : SizedBox.shrink(),
+                    ),
 
                     Text(StringResources.addImageLabel),
                     GestureDetector(
@@ -303,44 +323,48 @@ class FormScreen extends StatelessWidget {
                           },
                         );
                       },
-                      child: Container(
-                        width: double.infinity,
-                        height: 200,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey, width: 1),
-                          borderRadius: BorderRadius.circular(Dimens.s8),
-                          image: controller.heroImage.value != null
-                              ? DecorationImage(
-                                  image: FileImage(controller.heroImage.value!),
-                                  fit: BoxFit.cover,
-                                )
-                              : null,
-                        ),
-                        child: controller.heroImage.value == null
-                            ? Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.add_a_photo, size: 40),
-                                  SizedBox(height: Dimens.s8),
-                                  Text(StringResources.addImageHint),
-                                  SizedBox(height: Dimens.s4),
-                                  Text(
-                                    StringResources.addImageSize,
-                                    style: TextStyle(
-                                      color: Colors.grey.shade600,
+                      child: Obx(
+                        () => Container(
+                          width: double.infinity,
+                          height: 200,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey, width: 1),
+                            borderRadius: BorderRadius.circular(Dimens.s8),
+                            image: controller.heroImage.value != null
+                                ? DecorationImage(
+                                    image: FileImage(
+                                      controller.heroImage.value!,
                                     ),
+                                    fit: BoxFit.cover,
+                                  )
+                                : null,
+                          ),
+                          child: controller.heroImage.value == null
+                              ? Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.add_a_photo, size: 40),
+                                    SizedBox(height: Dimens.s8),
+                                    Text(StringResources.addImageHint),
+                                    SizedBox(height: Dimens.s4),
+                                    Text(
+                                      StringResources.addImageSize,
+                                      style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : Align(
+                                  alignment: Alignment.topRight,
+                                  child: IconButton(
+                                    icon: Icon(Icons.close, color: Colors.red),
+                                    onPressed: () {
+                                      controller.heroImage.value = null;
+                                    },
                                   ),
-                                ],
-                              )
-                            : Align(
-                                alignment: Alignment.topRight,
-                                child: IconButton(
-                                  icon: Icon(Icons.close, color: Colors.red),
-                                  onPressed: () {
-                                    controller.heroImage.value = null;
-                                  },
                                 ),
-                              ),
+                        ),
                       ),
                     ),
                   ],

@@ -21,5 +21,10 @@ class MyApp extends StatelessWidget {
 
 
 // TODO: Refactor: Use GetxController for state management in form_screen.dart
+// TODO: feature: Implement the search functionality in InviteGuestListBottomSheet
+// TODO: Implement the last 3 sub images in the form screen
+// TODO: Add RouteNames with all the routes in a separate file
+// TODO: Create the bindings file 
+// TODO: Add approuter and use it in main.dart
 // TODO: Refactor: Separate form field widgets into smaller widgets
 // TODO: Refactor: Add all colors into a separate file

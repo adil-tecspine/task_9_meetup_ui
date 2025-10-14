@@ -56,25 +56,27 @@ class InviteGuestListBottomSheet extends StatelessWidget {
                 itemCount: controller.dummyGuests.length,
                 itemBuilder: (context, index) {
                   final guest = controller.dummyGuests[index];
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage: NetworkImage(guest.profilePictureUrl),
-                    ),
-                    title: Text(guest.name),
-                    subtitle: Text(guest.email),
-                    trailing: ElevatedButton(
-                      onPressed: () => controller.toggleInviteGuest(guest),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            controller.selectedGuests.contains(guest)
-                            ? Colors.grey
-                            : Colors.blue,
-                        foregroundColor: Colors.white,
+                  return Obx(
+                    () => ListTile(
+                      leading: CircleAvatar(
+                        backgroundImage: NetworkImage(guest.profilePictureUrl),
                       ),
-                      child: Text(
-                        controller.selectedGuests.contains(guest)
-                            ? 'Cancel Invite'
-                            : 'Invite',
+                      title: Text(guest.name),
+                      subtitle: Text(guest.email),
+                      trailing: ElevatedButton(
+                        onPressed: () => controller.toggleInviteGuest(guest),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                              controller.selectedGuests.contains(guest)
+                              ? Colors.grey
+                              : Colors.blue,
+                          foregroundColor: Colors.white,
+                        ),
+                        child: Text(
+                          controller.selectedGuests.contains(guest)
+                              ? 'Cancel Invite'
+                              : 'Invite',
+                        ),
                       ),
                     ),
                   );
