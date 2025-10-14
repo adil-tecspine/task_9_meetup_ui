@@ -404,11 +404,20 @@ class _FormScreenState extends State<FormScreen> {
                                 )
                               : Align(
                                   alignment: Alignment.topRight,
-                                  child: IconButton(
-                                    icon: Icon(Icons.close, color: Colors.red),
-                                    onPressed: () {
-                                      controller.heroImage.value = null;
-                                    },
+                                  child: GestureDetector(
+                                    onTap: () =>
+                                        controller.heroImage.value = null,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.black54,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        Icons.close,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
+                                    ),
                                   ),
                                 ),
                         ),
@@ -453,27 +462,26 @@ class _FormScreenState extends State<FormScreen> {
                                         : null,
                                   ),
                                 ),
-                                _selectedImages.isNotEmpty
-                                    ? Positioned(
-                                        bottom: Dimens.s4,
-                                        right: Dimens.s4,
-                                        child: GestureDetector(
-                                          onTap: () =>
-                                              removeImage(_selectedImages[0]),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.black54,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Icon(
-                                              Icons.close,
-                                              color: Colors.white,
-                                              size: 20,
-                                            ),
-                                          ),
+                                if (_selectedImages.isNotEmpty)
+                                  Positioned(
+                                    bottom: Dimens.s4,
+                                    right: Dimens.s4,
+                                    child: GestureDetector(
+                                      onTap: () =>
+                                          removeImage(_selectedImages[0]),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.black54,
+                                          shape: BoxShape.circle,
                                         ),
-                                      )
-                                    : SizedBox.shrink(),
+                                        child: Icon(
+                                          Icons.close,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
@@ -513,27 +521,26 @@ class _FormScreenState extends State<FormScreen> {
                                         : null,
                                   ),
                                 ),
-                                _selectedImages.length >= 2
-                                    ? Positioned(
-                                        bottom: Dimens.s4,
-                                        right: Dimens.s4,
-                                        child: GestureDetector(
-                                          onTap: () =>
-                                              removeImage(_selectedImages[1]),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.black54,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Icon(
-                                              Icons.close,
-                                              color: Colors.white,
-                                              size: 20,
-                                            ),
-                                          ),
+                                if (_selectedImages.length >= 2)
+                                  Positioned(
+                                    bottom: Dimens.s4,
+                                    right: Dimens.s4,
+                                    child: GestureDetector(
+                                      onTap: () =>
+                                          removeImage(_selectedImages[1]),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.black54,
+                                          shape: BoxShape.circle,
                                         ),
-                                      )
-                                    : SizedBox.shrink(),
+                                        child: Icon(
+                                          Icons.close,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
@@ -573,27 +580,26 @@ class _FormScreenState extends State<FormScreen> {
                                         : null,
                                   ),
                                 ),
-                                _selectedImages.length == 3
-                                    ? Positioned(
-                                        bottom: Dimens.s4,
-                                        right: Dimens.s4,
-                                        child: GestureDetector(
-                                          onTap: () =>
-                                              removeImage(_selectedImages[2]),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.black54,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Icon(
-                                              Icons.close,
-                                              color: Colors.white,
-                                              size: 20,
-                                            ),
-                                          ),
+                                if (_selectedImages.length == 3)
+                                  Positioned(
+                                    bottom: Dimens.s4,
+                                    right: Dimens.s4,
+                                    child: GestureDetector(
+                                      onTap: () =>
+                                          removeImage(_selectedImages[2]),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.black54,
+                                          shape: BoxShape.circle,
                                         ),
-                                      )
-                                    : SizedBox.shrink(),
+                                        child: Icon(
+                                          Icons.close,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
