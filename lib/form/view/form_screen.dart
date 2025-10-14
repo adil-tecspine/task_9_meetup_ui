@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart' hide Visibility;
 import 'package:get/get.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
-import 'package:task_9_meetup_ui/form/models/company_choice.dart';
-import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
-import 'package:task_9_meetup_ui/form/view/image_source_selector.dart';
-import 'package:task_9_meetup_ui/form/view/invite_guest_list_bottom_sheet.dart';
+import 'package:task_9_meetup_ui/form/view/date_picker.dart';
+import 'package:task_9_meetup_ui/form/view/desired_company_filter_chips.dart';
+import 'package:task_9_meetup_ui/form/view/invite_guests_field.dart';
 import 'package:task_9_meetup_ui/form/view/invited_guest_images.dart';
+import 'package:task_9_meetup_ui/form/view/main_image_picker.dart';
+import 'package:task_9_meetup_ui/form/view/plan_type_dropdown.dart';
 import 'package:task_9_meetup_ui/form/view/sub_images_row.dart';
+import 'package:task_9_meetup_ui/form/view/text_field_with_label.dart';
+import 'package:task_9_meetup_ui/form/view/time_picker.dart';
+import 'package:task_9_meetup_ui/form/view/visibilty_selector.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
@@ -28,24 +32,21 @@ class _FormScreenState extends State<FormScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Text(StringResources.createPlan, textAlign: TextAlign.center),
+              Text(
+                StringResources.createPlan,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               Form(
                 key: controller.formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Label, controller,hinttext, validators,
                     // Plan Name
-                    Text(StringResources.planNameLabel),
-                    TextFormField(
+                    TextFieldWithLabel(
+                      label: StringResources.planNameLabel,
+                      hint: StringResources.planNameHint,
                       controller: controller.planNameController,
-                      decoration: InputDecoration(
-                        hintText: StringResources.planNameHint,
-                        floatingLabelBehavior: FloatingLabelBehavior.auto,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(Dimens.s8),
-                        ),
-                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return StringResources.planNameError;
@@ -55,144 +56,17 @@ class _FormScreenState extends State<FormScreen> {
                     ),
 
                     // Plan Type Dropdown
-                    Text(StringResources.planTypeLabel),
-                    Obx(
-                      () => DropdownButtonFormField<String>(
-                        initialValue: controller.selectedPlan.value,
-                        hint: Text(StringResources.planTypeHint),
-                        items: controller.plans.map((plan) {
-                          return DropdownMenuItem<String>(
-                            value: plan,
-                            child: Text(plan),
-                          );
-                        }).toList(),
-                        onChanged: (newValue) =>
-                            controller.selectedPlan.value = newValue,
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(Dimens.s8),
-                          ),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return StringResources.planTypeError;
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
+                    PlanTypeDropdown(),
 
                     // Date And Time Pickers
-                    Row(
-                      children: [
-                        // Date Picker
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(StringResources.planDateLabel),
-                              Obx(
-                                () => TextFormField(
-                                  readOnly: true,
-                                  decoration: InputDecoration(
-                                    hintText:
-                                        controller.selectedDate.value == null
-                                        ? StringResources.planDateHint
-                                        : '${controller.selectedDate.value!.day}/${controller.selectedDate.value!.month}/${controller.selectedDate.value!.year}',
-                                    prefixIcon: Icon(Icons.calendar_today),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        Dimens.s8,
-                                      ),
-                                    ),
-                                  ),
-                                  onTap: () async {
-                                    DateTime? pickedDate = await showDatePicker(
-                                      context: context,
-                                      initialDate:
-                                          controller.selectedDate.value ??
-                                          DateTime.now(),
-                                      firstDate: DateTime(2000),
-                                      lastDate: DateTime(2101),
-                                    );
-                                    if (pickedDate != null) {
-                                      controller.selectedDate.value =
-                                          pickedDate;
-                                    }
-                                  },
-                                  validator: (value) {
-                                    if (controller.selectedDate.value == null) {
-                                      return StringResources.planDateError;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Time Picker
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-
-                            children: [
-                              Text(StringResources.planTimeLabel),
-                              Obx(
-                                () => TextFormField(
-                                  readOnly: true,
-                                  decoration: InputDecoration(
-                                    hintText:
-                                        controller.selectedTime.value == null
-                                        ? StringResources.planTimeHint
-                                        : '${controller.selectedTime.value!.hour}:${controller.selectedTime.value!.minute} ${controller.selectedTime.value!.hour < 12 ? 'AM' : 'PM'}',
-                                    prefixIcon: Icon(Icons.access_time),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        Dimens.s8,
-                                      ),
-                                    ),
-                                  ),
-                                  onTap: () async {
-                                    TimeOfDay? pickedTime =
-                                        await showTimePicker(
-                                          context: context,
-                                          initialTime:
-                                              controller.selectedTime.value ??
-                                              TimeOfDay.now(),
-                                        );
-                                    if (pickedTime != null) {
-                                      controller.selectedTime.value =
-                                          pickedTime;
-                                    }
-                                  },
-                                  validator: (value) {
-                                    if (controller.selectedTime.value == null) {
-                                      return StringResources.planTimeError;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                    Row(children: [DatePicker(), TimePicker()]),
 
                     // Location Text Field
-                    Text(StringResources.locationLabel),
-                    TextFormField(
+                    TextFieldWithLabel(
+                      label: StringResources.locationLabel,
+                      hint: StringResources.locationHint,
                       controller: controller.locationController,
-                      decoration: InputDecoration(
-                        hintText: StringResources.locationHint,
-                        floatingLabelBehavior: FloatingLabelBehavior.auto,
-                        prefixIcon: Icon(Icons.location_on),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(Dimens.s8),
-                        ),
-                      ),
+                      prefixIcon: Icon(Icons.location_on),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return StringResources.locationError;
@@ -202,45 +76,14 @@ class _FormScreenState extends State<FormScreen> {
                     ),
 
                     // Visibility Selection using Segmented Button
-                    Text(StringResources.visibilityLabel),
-                    SizedBox(
-                      width: double.infinity,
-                      child: Obx(
-                        () => SegmentedButton<Visibility>(
-                          segments: Visibility.values.map((visibility) {
-                            return ButtonSegment<Visibility>(
-                              value: visibility,
-                              label: Text(visibility.name),
-                            );
-                          }).toList(),
-                          selected: <Visibility>{
-                            controller.selectedVisibility.value,
-                          },
-                          onSelectionChanged: (Set<Visibility> newSelection) =>
-                              controller.selectedVisibility.value =
-                                  newSelection.first,
-                          showSelectedIcon: false,
-                          style: SegmentedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(Dimens.s8),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    VisibiltySelector(),
 
                     // Description Text Field
-                    Text(StringResources.descriptionLabel),
-                    TextFormField(
+                    TextFieldWithLabel(
+                      label: StringResources.descriptionLabel,
+                      hint: StringResources.descriptionHint,
                       controller: controller.descriptionController,
                       maxLines: 5,
-                      decoration: InputDecoration(
-                        hintText: StringResources.descriptionHint,
-                        floatingLabelBehavior: FloatingLabelBehavior.auto,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(Dimens.s8),
-                        ),
-                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return StringResources.descriptionError;
@@ -250,66 +93,10 @@ class _FormScreenState extends State<FormScreen> {
                     ),
 
                     // Desired Company FilterChips
-                    Text(StringResources.companyLabel),
-                    Obx(
-                      () => Wrap(
-                        spacing: Dimens.s8,
-                        children: controller.companyChoices.map((choice) {
-                          final isSelected = controller.selectedCompanies
-                              .contains(choice);
-                          return FilterChip(
-                            label: Text(choice.name),
-                            showCheckmark: false,
-                            selected: isSelected,
-                            shape: const StadiumBorder(),
-                            onSelected: (bool selected) {
-                              if (selected) {
-                                controller.selectedCompanies.add(choice);
-                              } else {
-                                controller.selectedCompanies.removeWhere(
-                                  (CompanyChoice selectedChoice) =>
-                                      selectedChoice == choice,
-                                );
-                              }
-                            },
-                            selectedColor: Colors.blue,
-                            checkmarkColor: Colors.white,
-                            labelStyle: TextStyle(
-                              color: isSelected ? Colors.white : Colors.black,
-                            ),
-                            avatar: Icon(choice.icon),
-                          );
-                        }).toList(),
-                      ),
-                    ),
+                    DesiredCompanyFilterChips(),
 
                     // Invite Guests Text Field
-                    Text(StringResources.inviteGuestsLabel),
-                    TextFormField(
-                      readOnly: true,
-                      decoration: InputDecoration(
-                        hintText: StringResources.inviteGuestsHint,
-                        suffixIcon: Icon(Icons.add),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(Dimens.s8),
-                        ),
-                      ),
-
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          useSafeArea: true,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(Dimens.s16),
-                            ),
-                          ),
-                          builder: (BuildContext context) =>
-                              InviteGuestListBottomSheet(),
-                        );
-                      },
-                    ),
+                    InviteGuestsField(),
 
                     Obx(
                       () => controller.selectedGuests.isNotEmpty
@@ -321,68 +108,7 @@ class _FormScreenState extends State<FormScreen> {
                     ),
 
                     Text(StringResources.addImageLabel),
-                    GestureDetector(
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return ImageSourceSelector();
-                          },
-                        );
-                      },
-                      child: Obx(
-                        () => Container(
-                          width: double.infinity,
-                          height: 200,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey, width: 1),
-                            borderRadius: BorderRadius.circular(Dimens.s8),
-                            image: controller.heroImage.value != null
-                                ? DecorationImage(
-                                    image: FileImage(
-                                      controller.heroImage.value!,
-                                    ),
-                                    fit: BoxFit.cover,
-                                  )
-                                : null,
-                          ),
-                          child: controller.heroImage.value == null
-                              ? Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(Icons.add_a_photo, size: 40),
-                                    SizedBox(height: Dimens.s8),
-                                    Text(StringResources.addImageHint),
-                                    SizedBox(height: Dimens.s4),
-                                    Text(
-                                      StringResources.addImageSize,
-                                      style: TextStyle(
-                                        color: Colors.grey.shade600,
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              : Align(
-                                  alignment: Alignment.topRight,
-                                  child: GestureDetector(
-                                    onTap: () =>
-                                        controller.heroImage.value = null,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.black54,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(
-                                        Icons.close,
-                                        color: Colors.white,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                        ),
-                      ),
-                    ),
+                    MainImagePicker(controller: controller),
 
                     // Sub Images Picker
                     SubImagesRow(),
