@@ -11,6 +11,7 @@ import 'package:task_9_meetup_ui/form/view/sub_images_row.dart';
 import 'package:task_9_meetup_ui/form/view/text_field_with_label.dart';
 import 'package:task_9_meetup_ui/form/view/time_picker.dart';
 import 'package:task_9_meetup_ui/form/view/visibilty_selector.dart';
+import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
@@ -115,6 +116,22 @@ class _FormScreenState extends State<FormScreen> {
 
                       // Sub Images Picker
                       SubImagesRow(),
+
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            padding: EdgeInsets.symmetric(vertical: Dimens.s16),
+                            backgroundColor: Color.fromRGBO(11, 115, 202, 1),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: DesignTokens.borderRadius,
+                            ),
+                          ),
+                          child: Text('Create Meetup'),
+                        ),
+                      ),
                     ],
                   ),
                 ),

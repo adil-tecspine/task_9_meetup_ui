@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/form/view/image_source_selector.dart';
+import 'package:task_9_meetup_ui/form/view/white_close_icon_button.dart';
 import 'package:task_9_meetup_ui/form/view/widget_with_label.dart';
 import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
@@ -46,7 +47,14 @@ class MainImagePicker extends StatelessWidget {
                     children: [
                       Icon(Icons.add_a_photo, size: 40),
                       SizedBox(height: Dimens.s8),
-                      Text(StringResources.addImageHint),
+                      Text(
+                        StringResources.addImageHint,
+                        style: TextStyle(
+                          fontSize: Dimens.s16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                       SizedBox(height: Dimens.s4),
                       Text(
                         StringResources.addImageSize,
@@ -56,16 +64,7 @@ class MainImagePicker extends StatelessWidget {
                   )
                 : Align(
                     alignment: Alignment.topRight,
-                    child: GestureDetector(
-                      onTap: () => controller.heroImage.value = null,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black54,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(Icons.close, color: Colors.white, size: 20),
-                      ),
-                    ),
+                    child: const WhiteCloseIconButton(),
                   ),
           ),
         ),

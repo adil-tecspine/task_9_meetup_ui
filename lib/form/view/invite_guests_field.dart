@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_9_meetup_ui/form/view/blue_add_icon_button.dart';
 import 'package:task_9_meetup_ui/form/view/invite_guest_list_bottom_sheet.dart';
 import 'package:task_9_meetup_ui/form/view/widget_with_label.dart';
 import 'package:task_9_meetup_ui/utils/design_tokens.dart';
@@ -16,22 +17,7 @@ class InviteGuestsField extends StatelessWidget {
         readOnly: true,
         decoration: InputDecoration(
           hintText: StringResources.inviteGuestsHint,
-          suffixIcon: Container(
-            margin: const EdgeInsets.all(Dimens.s12),
-            decoration: BoxDecoration(
-              // Color.fromRGBO(11, 115, 202, 1)
-              gradient: const LinearGradient(
-                colors: [
-                  Color.fromRGBO(11, 115, 202, 1),
-                  Color.fromRGBO(3, 169, 244, 1),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.add, color: Colors.white, size: 20),
-          ),
+          suffixIcon: BlueAddIconButton(),
           border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
         ),
 

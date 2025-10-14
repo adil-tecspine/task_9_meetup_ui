@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
+import 'package:task_9_meetup_ui/form/view/blue_add_icon_button.dart';
+import 'package:task_9_meetup_ui/form/view/white_close_icon_button.dart';
 import 'package:task_9_meetup_ui/utils/design_tokens.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 
@@ -40,7 +42,7 @@ class SubImagesRow extends StatelessWidget {
                             : null,
                       ),
                       child: controller.selectedSubImages.isEmpty
-                          ? Icon(Icons.add, size: Dimens.s40)
+                          ? BlueAddIconButton(needSmallerSize: true)
                           : null,
                     ),
                   ),
@@ -52,17 +54,7 @@ class SubImagesRow extends StatelessWidget {
                         onTap: () => controller.removeImage(
                           controller.selectedSubImages[0],
                         ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.black54,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.close,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
+                        child: const WhiteCloseIconButton(),
                       ),
                     ),
                 ],
@@ -95,7 +87,7 @@ class SubImagesRow extends StatelessWidget {
                             : null,
                       ),
                       child: controller.selectedSubImages.length == 1
-                          ? Icon(Icons.add, size: Dimens.s40)
+                          ? BlueAddIconButton(needSmallerSize: true)
                           : null,
                     ),
                   ),
@@ -107,17 +99,7 @@ class SubImagesRow extends StatelessWidget {
                         onTap: () => controller.removeImage(
                           controller.selectedSubImages[1],
                         ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.black54,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.close,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
+                        child: const WhiteCloseIconButton(),
                       ),
                     ),
                 ],
@@ -150,7 +132,7 @@ class SubImagesRow extends StatelessWidget {
                             : null,
                       ),
                       child: controller.selectedSubImages.length == 2
-                          ? Icon(Icons.add, size: Dimens.s40)
+                          ? BlueAddIconButton(needSmallerSize: true)
                           : null,
                     ),
                   ),
@@ -162,17 +144,7 @@ class SubImagesRow extends StatelessWidget {
                         onTap: () => controller.removeImage(
                           controller.selectedSubImages[2],
                         ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.black54,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.close,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
+                        child: WhiteCloseIconButton(),
                       ),
                     ),
                 ],

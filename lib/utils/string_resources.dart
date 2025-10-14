@@ -30,7 +30,7 @@ class StringResources {
   static const String guestListSearchHint = 'Search by name or email';
   static const String addImageLabel = 'Add Image';
   static const String addImageHint = 'Add meetup cover image';
-  static const String addImageSize = '1920 x 1080';
+  static const String addImageSize = '(1920 x 1080)';
   static const String cameraLabel = 'Camera';
   static const String galleryLabel = 'Gallery';
 }

@@ -52,41 +52,56 @@ class InviteGuestListBottomSheet extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: ListView.builder(
-                controller: scrollController,
-                itemCount: controller.dummyGuests.length,
-                itemBuilder: (context, index) {
-                  final guest = controller.dummyGuests[index];
-                  return Obx(
-                    () => ListTile(
-                      leading: CircleAvatar(
-                        backgroundImage: NetworkImage(guest.profilePictureUrl),
-                      ),
-                      title: Text(guest.name),
-                      subtitle: Text(guest.email),
-                      trailing: ElevatedButton(
-                        onPressed: () => controller.toggleInviteGuest(guest),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              controller.selectedGuests.contains(guest)
-                              ? Colors.grey
-                              : Color.fromRGBO(11, 115, 202, 1),
-                          foregroundColor: Colors.white,
-                        ),
-                        child: SizedBox(
-                          width: Dimens.s60,
-                          child: Text(
-                            controller.selectedGuests.contains(guest)
-                                ? 'Cancel'
-                                : 'Invite',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: Dimens.s12),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  top: Dimens.s8,
+                  left: Dimens.s12,
+                  right: Dimens.s16,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: Scrollbar(
+                  thumbVisibility: true,
+                  trackVisibility: true,
+                  child: ListView.builder(
+                    controller: scrollController,
+                    itemCount: controller.dummyGuests.length,
+                    itemBuilder: (context, index) {
+                      final guest = controller.dummyGuests[index];
+                      return Obx(
+                        () => ListTile(
+                          leading: CircleAvatar(
+                            backgroundImage: NetworkImage(
+                              guest.profilePictureUrl,
+                            ),
+                          ),
+                          title: Text(guest.name),
+                          subtitle: FittedBox(child: Text(guest.email)),
+                          trailing: ElevatedButton(
+                            onPressed: () =>
+                                controller.toggleInviteGuest(guest),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  controller.selectedGuests.contains(guest)
+                                  ? Colors.grey
+                                  : Color.fromRGBO(11, 115, 202, 1),
+                              foregroundColor: Colors.white,
+                            ),
+                            child: SizedBox(
+                              width: Dimens.s60,
+                              child: Text(
+                                controller.selectedGuests.contains(guest)
+                                    ? 'Cancel'
+                                    : 'Invite',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: Dimens.s12),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  );
-                },
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           ],

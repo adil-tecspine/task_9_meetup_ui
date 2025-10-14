@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide Form;
 import 'package:get/get.dart';
 import 'package:task_9_meetup_ui/routes/app_router.dart';
+import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
 void main() {
@@ -21,14 +22,16 @@ class MyApp extends StatelessWidget {
           seedColor: const Color.fromRGBO(11, 115, 202, 1),
           primary: const Color.fromRGBO(11, 115, 202, 1),
         ),
+        scrollbarTheme: ScrollbarThemeData(
+          thumbColor: WidgetStateProperty.all(Color.fromRGBO(11, 115, 202, 1)),
+          trackColor: WidgetStateProperty.all(Color.fromRGBO(234, 234, 234, 1)),
+          thumbVisibility: WidgetStateProperty.all(true),
+          radius: Radius.circular(Dimens.s12),
+        ),
         useMaterial3: true,
       ),
     );
   }
 }
 
-
 // TODO: feature: Implement the search functionality in InviteGuestListBottomSheet
-// TODO: Implement the last 3 sub images in the form screen
-// TODO: Refactor: Separate form field widgets into smaller widgets
-// TODO: Refactor: Add all colors into a separate file
