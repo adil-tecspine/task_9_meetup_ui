@@ -1,20 +1,15 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Visibility;
 import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/data/dummy_guests.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/guest.dart';
+import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
 import 'package:task_9_meetup_ui/form/view/invite_guest_list_bottom_sheet.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/formatter.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
-
-// TODO: Use custom_sliding_segmented_control package to create custom segemented button
-// TODO: Also need to implement min and max date for date picker
-// TODO: Also need to implement min and max character limits for text fields
-
-enum Visibility { public, private }
 
 class FormScreen extends StatefulWidget {
   const FormScreen({super.key});

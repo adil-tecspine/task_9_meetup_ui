@@ -1,0 +1,47 @@
+// ignore_for_file: unused_field
+
+import 'dart:io';
+
+import 'package:flutter/material.dart' hide Visibility;
+import 'package:get/get.dart';
+import 'package:task_9_meetup_ui/form/data/dummy_guests.dart';
+import 'package:task_9_meetup_ui/form/models/company_choice.dart';
+import 'package:task_9_meetup_ui/form/models/guest.dart';
+import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
+
+class FormScreenController extends GetxController {
+  final formKey = GlobalKey<FormState>();
+  final plans = ['Concert', 'Conference', 'Meetup', 'Birthday', 'Other'];
+  final companyChoices = [
+    CompanyChoice('Male'),
+    CompanyChoice('Female'),
+    CompanyChoice('Other'),
+  ];
+  final List<Guest> dummyGuests = dummyGuestsMap
+      .map((guestMap) => Guest.fromMap(guestMap))
+      .toList();
+
+  late final TextEditingController planNameController;
+  late final TextEditingController locationController;
+  late final TextEditingController descriptionController;
+
+  final RxnString selectedPlan = RxnString();
+  final Rxn<DateTime> selectedDate = Rxn<DateTime>();
+  final Rxn<TimeOfDay> selectedTime = Rxn<TimeOfDay>();
+  final Rx<Visibility> selectedVisibility = Visibility.public.obs;
+  final RxList<CompanyChoice> selectedCompanies = <CompanyChoice>[].obs;
+  final RxList<Guest> selectedGuests = <Guest>[].obs;
+  final Rxn<File> heroImage = Rxn<File>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    initializeControllers();
+  }
+
+  void initializeControllers() {
+    planNameController = TextEditingController();
+    locationController = TextEditingController();
+    descriptionController = TextEditingController();
+  }
+}
