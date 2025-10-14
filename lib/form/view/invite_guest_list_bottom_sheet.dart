@@ -1,36 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:task_9_meetup_ui/form/models/guest.dart';
+import 'package:get/get.dart';
+import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
-class InviteGuestListBottomSheet extends StatefulWidget {
-  const InviteGuestListBottomSheet(
-    this.dummyGuests,
-    this._selectedGuests,
-    this.onToggleInvite, {
-    super.key,
-  });
-  final List<Guest> dummyGuests;
-  final List<Guest> _selectedGuests;
-  final void Function(Guest guest) onToggleInvite;
+class InviteGuestListBottomSheet extends StatelessWidget {
+  const InviteGuestListBottomSheet({super.key});
 
-  @override
-  State<InviteGuestListBottomSheet> createState() =>
-      _InviteGuestListBottomSheetState();
-}
-
-class _InviteGuestListBottomSheetState
-    extends State<InviteGuestListBottomSheet> {
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<FormScreenController>();
+
     return DraggableScrollableSheet(
       expand: false,
       builder: (BuildContext context, ScrollController scrollController) {
         return Column(
           children: [
             Container(
-              width: 40,
-              height: 4,
+              width: Dimens.s40,
+              height: Dimens.s4,
               margin: EdgeInsets.symmetric(vertical: Dimens.s8),
               decoration: BoxDecoration(
                 color: Colors.grey[300],
@@ -65,9 +53,9 @@ class _InviteGuestListBottomSheetState
             Expanded(
               child: ListView.builder(
                 controller: scrollController,
-                itemCount: widget.dummyGuests.length,
+                itemCount: controller.dummyGuests.length,
                 itemBuilder: (context, index) {
-                  final guest = widget.dummyGuests[index];
+                  final guest = controller.dummyGuests[index];
                   return ListTile(
                     leading: CircleAvatar(
                       backgroundImage: NetworkImage(guest.profilePictureUrl),
@@ -75,19 +63,16 @@ class _InviteGuestListBottomSheetState
                     title: Text(guest.name),
                     subtitle: Text(guest.email),
                     trailing: ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          widget.onToggleInvite(guest);
-                        });
-                      },
+                      onPressed: () => controller.toggleInviteGuest(guest),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: widget._selectedGuests.contains(guest)
+                        backgroundColor:
+                            controller.selectedGuests.contains(guest)
                             ? Colors.grey
                             : Colors.blue,
                         foregroundColor: Colors.white,
                       ),
                       child: Text(
-                        widget._selectedGuests.contains(guest)
+                        controller.selectedGuests.contains(guest)
                             ? 'Cancel Invite'
                             : 'Invite',
                       ),

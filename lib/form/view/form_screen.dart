@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart' hide Visibility;
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/visibility_enum.dart';
+import 'package:task_9_meetup_ui/form/view/image_source_selector.dart';
 import 'package:task_9_meetup_ui/form/view/invite_guest_list_bottom_sheet.dart';
+import 'package:task_9_meetup_ui/form/view/invited_guest_images.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
 
@@ -285,57 +286,12 @@ class FormScreen extends StatelessWidget {
                             ),
                           ),
                           builder: (BuildContext context) =>
-                              InviteGuestListBottomSheet(
-                                controller.dummyGuests,
-                                controller.selectedGuests,
-                                controller.toggleInviteGuest,
-                              ),
+                              InviteGuestListBottomSheet(),
                         );
                       },
                     ),
                     if (controller.selectedGuests.isNotEmpty)
-                      SizedBox(
-                        height: Dimens.s72,
-                        child: Stack(
-                          children: List.generate(
-                            controller.selectedGuests.length > 8
-                                ? 9
-                                : controller.selectedGuests.length,
-                            (index) {
-                              return Positioned(
-                                left: index * 50.0,
-                                child:
-                                    index == 8 &&
-                                        controller.selectedGuests.length > 8
-                                    ? CircleAvatar(
-                                        radius: 30,
-                                        backgroundColor: Colors.grey.shade300,
-                                        child: Text(
-                                          '+${controller.selectedGuests.length - 8}',
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 16.0,
-                                          ),
-                                        ),
-                                      )
-                                    : CircleAvatar(
-                                        backgroundColor: Colors.white,
-                                        radius: 32,
-                                        child: CircleAvatar(
-                                          backgroundImage: NetworkImage(
-                                            controller
-                                                .selectedGuests[index]
-                                                .profilePictureUrl,
-                                          ),
-                                          radius:
-                                              30.0, // Adjust radius as needed
-                                        ),
-                                      ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
+                      SizedBox(height: Dimens.s72, child: InvitedGuestImages()),
 
                     Text(StringResources.addImageLabel),
                     GestureDetector(
@@ -343,28 +299,7 @@ class FormScreen extends StatelessWidget {
                         showModalBottomSheet(
                           context: context,
                           builder: (BuildContext context) {
-                            return SafeArea(
-                              child: Wrap(
-                                children: <Widget>[
-                                  ListTile(
-                                    leading: Icon(Icons.camera_alt),
-                                    title: Text(StringResources.cameraLabel),
-                                    onTap: () {
-                                      Navigator.of(context).pop();
-                                      controller.pickImage(ImageSource.camera);
-                                    },
-                                  ),
-                                  ListTile(
-                                    leading: Icon(Icons.photo_library),
-                                    title: Text(StringResources.galleryLabel),
-                                    onTap: () {
-                                      Navigator.of(context).pop();
-                                      controller.pickImage(ImageSource.gallery);
-                                    },
-                                  ),
-                                ],
-                              ),
-                            );
+                            return ImageSourceSelector();
                           },
                         );
                       },
