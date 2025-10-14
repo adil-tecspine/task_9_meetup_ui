@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:task_9_meetup_ui/form/data/dummy_guests.dart';
 import 'package:task_9_meetup_ui/form/models/company_choice.dart';
 import 'package:task_9_meetup_ui/form/models/guest.dart';
+import 'package:task_9_meetup_ui/form/view/invite_guest_list_bottom_sheet.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/formatter.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
@@ -50,102 +53,35 @@ class _FormScreenState extends State<FormScreen> {
     _descriptionController = TextEditingController();
   }
 
+  void toggleInviteGuest(Guest guest) {
+    setState(() {
+      if (_selectedGuests.contains(guest)) {
+        _selectedGuests.remove(guest);
+      } else {
+        _selectedGuests.add(guest);
+      }
+    });
+  }
+
   void buildGuestBottomSheet() {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(Dimens.s16)),
       ),
-      builder: (BuildContext context) {
-        return DraggableScrollableSheet(
-          expand: false,
-          builder: (BuildContext context, ScrollController scrollController) {
-            return Column(
-              children: [
-                Container(
-                  width: 40,
-                  height: 4,
-                  margin: EdgeInsets.symmetric(vertical: Dimens.s8),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(Dimens.s8),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
-                  child: Text(
-                    'Guest List',
-                    style: TextStyle(
-                      fontSize: Dimens.s20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Search by name or email',
-                      prefixIcon: Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(Dimens.s8),
-                      ),
-                    ),
-                    onChanged: (value) {
-                      // Implement search functionality
-                    },
-                  ),
-                ),
-                Expanded(
-                  child: ListView.builder(
-                    controller: scrollController,
-                    itemCount: dummyGuests.length,
-                    itemBuilder: (context, index) {
-                      final guest = dummyGuests[index];
-                      return ListTile(
-                        leading: CircleAvatar(
-                          backgroundImage: NetworkImage(
-                            guest.profilePictureUrl,
-                          ),
-                        ),
-                        title: Text(guest.name),
-                        subtitle: Text(guest.email),
-                        trailing: ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              if (_selectedGuests.contains(guest)) {
-                                _selectedGuests.remove(guest);
-                              } else {
-                                _selectedGuests.add(guest);
-                              }
-                            });
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: _selectedGuests.contains(guest)
-                                ? Colors.grey
-                                : Colors.blue,
-                          ),
-                          child: Text(
-                            _selectedGuests.contains(guest)
-                                ? 'Cancel Invite'
-                                : 'Invite',
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
+      builder: (BuildContext context) => InviteGuestListBottomSheet(
+        dummyGuests,
+        _selectedGuests,
+        toggleInviteGuest,
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    log(_selectedGuests.length.toString());
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -413,12 +349,49 @@ class _FormScreenState extends State<FormScreen> {
                           borderRadius: BorderRadius.circular(Dimens.s8),
                         ),
                       ),
-                      // Invite Guests Input form field with label 'Invite Guests' and then text form field with hint 'Click to invite Guests' and a plus icon in the suffix position
-                      // clicking on the text field causes a modal bottom sheet to appear with a list of dummy guests to select from
-                      // the modal bottom sheet has small divider at the top to dismiss the bottom sheet, then the header 'Guests Lists' appeears and then the searchbar that can filter the list of guests by name or email
-                      // Each guest is showed in a listtile with their name and email and the lead has profile picture in a circle avatar and the trailing has button to invite or cancel invite the guest depending on if they are already invited or not and it will be determined by if the guest is in the _selectedGuests list or not
+
                       onTap: buildGuestBottomSheet,
                     ),
+                    if (_selectedGuests.isNotEmpty)
+                      SizedBox(
+                        height: Dimens.s72,
+                        child: Stack(
+                          children: List.generate(
+                            _selectedGuests.length > 8
+                                ? 9
+                                : _selectedGuests.length,
+                            (index) {
+                              return Positioned(
+                                left: index * 50.0,
+                                child: index == 8 && _selectedGuests.length > 8
+                                    ? CircleAvatar(
+                                        radius: 30,
+                                        backgroundColor: Colors.grey.shade300,
+                                        child: Text(
+                                          '+${_selectedGuests.length - 8}',
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 16.0,
+                                          ),
+                                        ),
+                                      )
+                                    : CircleAvatar(
+                                        backgroundColor: Colors.white,
+                                        radius: 32,
+                                        child: CircleAvatar(
+                                          backgroundImage: NetworkImage(
+                                            _selectedGuests[index]
+                                                .profilePictureUrl,
+                                          ),
+                                          radius:
+                                              30.0, // Adjust radius as needed
+                                        ),
+                                      ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -24,4 +24,6 @@ class StringResources {
   static const String companyLabel = 'Desired Company';
   static const String inviteGuestsLabel = 'Invite Guests';
   static const String inviteGuestsHint = 'Click to invite Guests';
+  static const String guestListLabel = 'Guest List';
+  static const String guestListSearchHint = 'Search by name or email';
 }
