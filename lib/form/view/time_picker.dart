@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:task_9_meetup_ui/form/controller/form_screen_controller.dart';
 import 'package:task_9_meetup_ui/form/view/widget_with_label.dart';
 import 'package:task_9_meetup_ui/utils/design_tokens.dart';
@@ -24,7 +25,18 @@ class TimePicker extends StatelessWidget {
                   : TextStyle(fontSize: Dimens.s12, color: Colors.black),
               hintText: controller.selectedTime.value == null
                   ? StringResources.planTimeHint
-                  : '${controller.selectedTime.value!.hour}:${controller.selectedTime.value!.minute} ${controller.selectedTime.value!.hour < 12 ? 'AM' : 'PM'}',
+                  :
+                    // Format the DateTime using DateFormat
+                    // String formattedTime = DateFormat('h:mm a').format(dateTime); // 12-hour format with AM/PM
+                    DateFormat('h:mm a').format(
+                      DateTime(
+                        0,
+                        0,
+                        0,
+                        controller.selectedTime.value!.hour,
+                        controller.selectedTime.value!.minute,
+                      ),
+                    ),
               prefixIcon: Icon(Icons.access_time),
               border: OutlineInputBorder(
                 borderRadius: DesignTokens.borderRadius,

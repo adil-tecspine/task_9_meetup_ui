@@ -51,6 +51,7 @@ class _FormScreenState extends State<FormScreen> {
                         label: StringResources.planNameLabel,
                         hint: StringResources.planNameHint,
                         controller: controller.planNameController,
+                        maxLines: 1,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return StringResources.planNameError;
@@ -71,6 +72,7 @@ class _FormScreenState extends State<FormScreen> {
                         hint: StringResources.locationHint,
                         controller: controller.locationController,
                         prefixIcon: Icon(Icons.location_on_outlined),
+                        maxLines: 1,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return StringResources.locationError;

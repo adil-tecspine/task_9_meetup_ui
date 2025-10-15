@@ -43,6 +43,7 @@ class InviteGuestListBottomSheet extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: Dimens.s16),
                 child: TextField(
+                  controller: controller.searchBarController,
                   decoration: InputDecoration(
                     hintText: StringResources.guestListSearchHint,
                     prefixIcon: Icon(Icons.search),

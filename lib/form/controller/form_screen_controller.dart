@@ -25,6 +25,7 @@ class FormScreenController extends GetxController {
   late final TextEditingController planNameController;
   late final TextEditingController locationController;
   late final TextEditingController descriptionController;
+  late final TextEditingController searchBarController;
 
   final RxnString selectedPlan = RxnString();
   final Rxn<DateTime> selectedDate = Rxn<DateTime>();
@@ -46,6 +47,7 @@ class FormScreenController extends GetxController {
     planNameController = TextEditingController();
     locationController = TextEditingController();
     descriptionController = TextEditingController();
+    searchBarController = TextEditingController();
     filteredGuests.value = List<Guest>.from(dummyGuests);
   }
 
@@ -92,8 +94,14 @@ class FormScreenController extends GetxController {
       );
 
       if (pickedImages.isNotEmpty) {
-        for (var image in pickedImages) {
-          _addImage(File(image.path));
+        for (var i = 0; i < 3; i++) {
+          _addImage(File(pickedImages[i].path));
+        }
+        if (pickedImages.length > 3) {
+          Get.snackbar(
+            'Warning',
+            'You Picked More Than 3 Images so only first 3 of them will be added',
+          );
         }
       }
     }

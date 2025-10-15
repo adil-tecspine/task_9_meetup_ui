@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Form;
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:task_9_meetup_ui/routes/app_router.dart';
 import 'package:task_9_meetup_ui/utils/dimens.dart';
 import 'package:task_9_meetup_ui/utils/string_resources.dart';
@@ -27,6 +28,9 @@ class MyApp extends StatelessWidget {
           trackColor: WidgetStateProperty.all(Color.fromRGBO(234, 234, 234, 1)),
           thumbVisibility: WidgetStateProperty.all(true),
           radius: Radius.circular(Dimens.s12),
+        ),
+        textTheme: GoogleFonts.robotoTextTheme(
+          Theme.of(context).textTheme, // Inherit existing text styles
         ),
         useMaterial3: true,
       ),
