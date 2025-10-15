@@ -33,5 +33,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-// TODO: feature: Implement the search functionality in InviteGuestListBottomSheet
