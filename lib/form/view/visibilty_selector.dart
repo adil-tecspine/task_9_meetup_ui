@@ -32,7 +32,7 @@ class VisibiltySelector extends StatelessWidget {
                 controller.selectedVisibility.value = newSelection.first,
             showSelectedIcon: false,
             style: SegmentedButton.styleFrom(
-              padding: EdgeInsets.symmetric(vertical: Dimens.s16),
+              padding: EdgeInsets.symmetric(vertical: Dimens.s12),
               shape: RoundedRectangleBorder(
                 borderRadius: DesignTokens.borderRadius,
               ),

@@ -6,7 +6,7 @@ class DesignTokens {
 
   static TextStyle hintTextStyle = TextStyle(
     color: Colors.grey.shade400,
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.5,
   );
