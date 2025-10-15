@@ -20,7 +20,11 @@ class TimePicker extends StatelessWidget {
           () => TextFormField(
             readOnly: true,
             decoration: InputDecoration(
-              hintStyle: controller.selectedDate.value == null
+              enabledBorder: OutlineInputBorder(
+                borderRadius: DesignTokens.borderRadius,
+                borderSide: BorderSide(color: DesignTokens.borderColor),
+              ),
+              hintStyle: controller.selectedTime.value == null
                   ? DesignTokens.hintTextStyle
                   : TextStyle(fontSize: Dimens.s12, color: Colors.black),
               hintText: controller.selectedTime.value == null

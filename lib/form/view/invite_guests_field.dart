@@ -13,27 +13,44 @@ class InviteGuestsField extends StatelessWidget {
   Widget build(BuildContext context) {
     return WidgetWithLabel(
       StringResources.inviteGuestsLabel,
-      TextFormField(
-        readOnly: true,
-        decoration: InputDecoration(
-          hintText: StringResources.inviteGuestsHint,
-          suffixIcon: BlueAddIconButton(),
-          border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
-        ),
+      // Add shadow to the textfield
+      Material(
+        elevation: 2,
+        shadowColor: Colors.grey,
+        borderRadius: DesignTokens.borderRadius,
+        child: TextFormField(
+          readOnly: true,
+          decoration: InputDecoration(
+            fillColor: Colors.white,
+            filled: true,
+            hintText: StringResources.inviteGuestsHint,
+            suffixIcon: BlueAddIconButton(),
+            border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
 
-        onTap: () {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(Dimens.s16),
-              ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: DesignTokens.borderRadius,
+              borderSide: BorderSide(color: Colors.transparent),
             ),
-            builder: (BuildContext context) => InviteGuestListBottomSheet(),
-          );
-        },
+            focusedBorder: OutlineInputBorder(
+              borderRadius: DesignTokens.borderRadius,
+              borderSide: BorderSide(color: Colors.transparent),
+            ),
+          ),
+
+          onTap: () {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(Dimens.s16),
+                ),
+              ),
+              builder: (BuildContext context) => InviteGuestListBottomSheet(),
+            );
+          },
+        ),
       ),
     );
   }

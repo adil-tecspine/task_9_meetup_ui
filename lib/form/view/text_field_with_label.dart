@@ -32,8 +32,13 @@ class TextFieldWithLabel extends StatelessWidget {
           hintStyle: DesignTokens.hintTextStyle,
           prefixIcon: prefixIcon,
           floatingLabelBehavior: FloatingLabelBehavior.auto,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: DesignTokens.borderRadius,
+            borderSide: BorderSide(color: DesignTokens.borderColor),
+          ),
           border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
         ),
+
         validator: validator,
       ),
     );

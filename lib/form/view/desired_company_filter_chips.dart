@@ -23,7 +23,11 @@ class DesiredCompanyFilterChips extends StatelessWidget {
               label: Text(choice.name),
               showCheckmark: false,
               selected: isSelected,
-              shape: const StadiumBorder(),
+              visualDensity: VisualDensity.compact,
+              labelPadding: EdgeInsets.only(right: 10),
+              padding: EdgeInsets.all(0),
+              side: BorderSide.none,
+              shape: StadiumBorder(),
               onSelected: (bool selected) {
                 if (selected) {
                   controller.selectedCompanies.add(choice);
@@ -33,12 +37,15 @@ class DesiredCompanyFilterChips extends StatelessWidget {
                   );
                 }
               },
-              selectedColor: Colors.blue,
-              backgroundColor: Colors.grey[200],
+              selectedColor: Color.fromARGB(255, 149, 201, 241),
+              backgroundColor: Color.fromRGBO(240, 240, 240, 1),
 
               checkmarkColor: Colors.white,
-              labelStyle: TextStyle(color: Colors.black),
-              avatar: Icon(choice.icon),
+              labelStyle: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.w100,
+              ),
+              avatar: Icon(choice.icon, color: Colors.black),
             );
           }).toList(),
         ),

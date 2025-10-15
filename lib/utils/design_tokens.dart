@@ -14,4 +14,6 @@ class DesignTokens {
   static const BorderRadius borderRadius = BorderRadius.all(
     Radius.circular(Dimens.s12),
   );
+
+  static Color borderColor = Colors.grey.shade400;
 }

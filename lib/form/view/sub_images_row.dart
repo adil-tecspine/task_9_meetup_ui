@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,146 +15,97 @@ class SubImagesRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<FormScreenController>();
-    return Obx(
-      () => Row(
+    return Obx(() {
+      final images = controller.selectedSubImages;
+      final imageCount = images.length;
+
+      // Add tile always sits immediately after the last image, moving left to right.
+      final int? addSlotIndex = imageCount < 3 ? imageCount : null;
+
+      return Row(
         spacing: Dimens.s8,
-        children: [
-          // First Container
-          Expanded(
-            child: GestureDetector(
-              onTap: controller.selectedSubImages.isEmpty
-                  ? () => controller.pickImages(ImageSource.gallery)
-                  : null,
-              child: Stack(
-                children: [
-                  AspectRatio(
-                    aspectRatio: 1,
-                    child: Container(
-                      margin: EdgeInsets.all(Dimens.s8),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: DesignTokens.borderRadius,
-                        image: controller.selectedSubImages.isNotEmpty
-                            ? DecorationImage(
-                                image: FileImage(
-                                  controller.selectedSubImages[0],
-                                ),
-                                fit: BoxFit.cover,
-                              )
-                            : null,
-                      ),
-                      child: controller.selectedSubImages.isEmpty
-                          ? BlueAddIconButton(needSmallerSize: true)
-                          : null,
-                    ),
-                  ),
-                  if (controller.selectedSubImages.isNotEmpty)
-                    Positioned(
-                      bottom: Dimens.s4,
-                      right: Dimens.s4,
-                      child: GestureDetector(
-                        onTap: () => controller.removeImage(
-                          controller.selectedSubImages[0],
-                        ),
-                        child: const WhiteCloseIconButton(),
-                      ),
-                    ),
-                ],
+        children: List.generate(3, (index) {
+          if (index < imageCount) {
+            return Expanded(
+              child: _ImageTile(
+                image: images[index],
+                onRemove: () => controller.removeImage(images[index]),
               ),
-            ),
-          ),
+            );
+          }
 
-          // Second Container
-          Expanded(
-            child: GestureDetector(
-              onTap: controller.selectedSubImages.length == 1
-                  ? () => controller.pickImages(ImageSource.gallery)
-                  : null,
-              child: Stack(
-                children: [
-                  AspectRatio(
-                    aspectRatio: 1,
-                    child: Container(
-                      margin: EdgeInsets.all(Dimens.s8),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: DesignTokens.borderRadius,
-                        image: controller.selectedSubImages.length >= 2
-                            ? DecorationImage(
-                                image: FileImage(
-                                  controller.selectedSubImages[1],
-                                ),
-                                fit: BoxFit.cover,
-                              )
-                            : null,
-                      ),
-                      child: controller.selectedSubImages.length == 1
-                          ? BlueAddIconButton(needSmallerSize: true)
-                          : null,
-                    ),
-                  ),
-                  if (controller.selectedSubImages.length >= 2)
-                    Positioned(
-                      bottom: Dimens.s4,
-                      right: Dimens.s4,
-                      child: GestureDetector(
-                        onTap: () => controller.removeImage(
-                          controller.selectedSubImages[1],
-                        ),
-                        child: const WhiteCloseIconButton(),
-                      ),
-                    ),
-                ],
+          if (addSlotIndex == index && imageCount < 3) {
+            return Expanded(
+              child: _AddTile(
+                onTap: () => controller.pickImages(ImageSource.gallery),
               ),
-            ),
-          ),
+            );
+          }
 
-          // Third Container
-          Expanded(
-            child: GestureDetector(
-              onTap: controller.selectedSubImages.length == 2
-                  ? () => controller.pickImages(ImageSource.gallery)
-                  : null,
-              child: Stack(
-                children: [
-                  AspectRatio(
-                    aspectRatio: 1,
-                    child: Container(
-                      margin: EdgeInsets.all(Dimens.s8),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey, width: 1),
-                        borderRadius: DesignTokens.borderRadius,
-                        image: controller.selectedSubImages.length == 3
-                            ? DecorationImage(
-                                image: FileImage(
-                                  controller.selectedSubImages[2],
-                                ),
-                                fit: BoxFit.cover,
-                              )
-                            : null,
-                      ),
-                      child: controller.selectedSubImages.length == 2
-                          ? BlueAddIconButton(needSmallerSize: true)
-                          : null,
-                    ),
-                  ),
-                  if (controller.selectedSubImages.length == 3)
-                    Positioned(
-                      bottom: Dimens.s4,
-                      right: Dimens.s4,
-                      child: GestureDetector(
-                        onTap: () => controller.removeImage(
-                          controller.selectedSubImages[2],
-                        ),
-                        child: WhiteCloseIconButton(),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          return const Expanded(child: SizedBox.shrink());
+        }),
+      );
+    });
+  }
+}
+
+class _AddTile extends StatelessWidget {
+  const _AddTile({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: Container(
+          margin: EdgeInsets.all(Dimens.s8),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: DesignTokens.borderRadius,
           ),
-        ],
+          child: BlueAddIconButton(needSmallerSize: true),
+        ),
       ),
+    );
+  }
+}
+
+class _ImageTile extends StatelessWidget {
+  const _ImageTile({required this.image, required this.onRemove});
+
+  final File image;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        AspectRatio(
+          aspectRatio: 1,
+          child: Container(
+            margin: EdgeInsets.all(Dimens.s8),
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey, width: 1),
+              borderRadius: DesignTokens.borderRadius,
+              image: DecorationImage(
+                image: FileImage(image),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: Dimens.s4,
+          right: Dimens.s4,
+          child: GestureDetector(
+            onTap: onRemove,
+            child: const WhiteCloseIconButton(),
+          ),
+        ),
+      ],
     );
   }
 }

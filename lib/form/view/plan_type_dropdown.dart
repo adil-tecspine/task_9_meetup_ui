@@ -19,6 +19,7 @@ class PlanTypeDropdown extends StatelessWidget {
         () => DropdownButtonFormField<String>(
           initialValue: controller.selectedPlan.value,
           borderRadius: DesignTokens.borderRadius,
+          dropdownColor: Colors.white,
           icon: Transform.rotate(
             angle: iconAngle,
             child: const Icon(Icons.chevron_right_rounded),
@@ -35,6 +36,10 @@ class PlanTypeDropdown extends StatelessWidget {
           decoration: InputDecoration(
             hintStyle: DesignTokens.hintTextStyle,
             border: OutlineInputBorder(borderRadius: DesignTokens.borderRadius),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: DesignTokens.borderRadius,
+              borderSide: BorderSide(color: DesignTokens.borderColor),
+            ),
           ),
           validator: (value) {
             if (value == null || value.isEmpty) {

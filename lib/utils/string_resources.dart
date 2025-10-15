@@ -27,7 +27,7 @@ class StringResources {
   static const String inviteGuestsLabel = 'Invite Guests';
   static const String inviteGuestsHint = 'Click to invite Guests';
   static const String guestListLabel = 'Guest List';
-  static const String guestListSearchHint = 'Search by name or email';
+  static const String guestListSearchHint = 'Search...';
   static const String addImageLabel = 'Add Image';
   static const String addImageHint = 'Add meetup cover image';
   static const String addImageSize = '(1920 x 1080)';
